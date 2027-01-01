@@ -8,7 +8,7 @@ Install with `npx create-guestpassai`. Rentals are JSON files in `rentals/`. Sta
 
 - [README](README.md): what it is and how to start
 - [AGENTS.md](starter/AGENTS.md): how the code is laid out and the rules to keep
-- [Plugs](starter/docs/plugs.md): calendars in, stay events out, sensor signals in, signatures
+- [Plugins](starter/docs/plugins.md): calendars in, stay events out, sensor signals in, signatures
 - [Home Assistant](starter/docs/home-assistant.md): copy-paste recipe
 - [Deploy](starter/docs/deploy.md): Vercel, Supabase, the 15-minute tick
 

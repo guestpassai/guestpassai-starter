@@ -9,13 +9,13 @@ A guest page per stay, built from a rental file and a calendar link. Next.js App
 - `npm run add-rental -- "Name" America/New_York`: new rental from `templates/rental.json`
 - `npm run schemas`: run after changing `lib/schema.ts`
 
-Node 22.18+ runs the `.ts` files directly, so imports between `lib/`, `plugs/` and `mcp/` need the `.ts` ending, and enums and parameter properties are not allowed.
+Node 22.18+ runs the `.ts` files directly, so imports between `lib/`, `plugins/` and `mcp/` need the `.ts` ending, and enums and parameter properties are not allowed.
 
 ## Where things are
 
 - `rentals/<id>.json`: one rental. Shape: `schemas/rental-file.schema.json`. Unknown keys are refused.
 - `lib/schema.ts`: every shape. Change shapes here first.
-- `lib/stays.ts`, `lib/ical.ts`: calendar to stays. `plugs/`: one outside system each (`plugs/types.ts`).
+- `lib/stays.ts`, `lib/ical.ts`: calendar to stays. `plugins/`: one outside system each (`plugins/types.ts`).
 - `lib/pass.ts`: guest links and when the door code shows.
 - `lib/read.ts`: the only way data reaches `/api/v1` and the MCP server.
 - `lib/events.ts`: stay events sent by `/api/tick`. `lib/store.ts`: file or Supabase.

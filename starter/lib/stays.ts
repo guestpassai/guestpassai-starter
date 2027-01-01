@@ -1,7 +1,7 @@
 /** Every stay at a rental, from all of its calendars. */
 import { createHash } from "node:crypto";
-import { ical } from "../plugs/ical.ts";
-import { PlugError, type Booking } from "../plugs/types.ts";
+import { ical } from "../plugins/ical.ts";
+import { PluginError, type Booking } from "../plugins/types.ts";
 import type { RentalConfig, Stay } from "./schema.ts";
 import { localDate, nightsBetween } from "./time.ts";
 
@@ -15,7 +15,7 @@ export async function staysFor(rental: RentalConfig, now = new Date()): Promise<
     try {
       bookings.push(...(await ical.bookings(c, rental, now)));
     } catch (e) {
-      problems.push(`${rental.name}, ${c.type} calendar: ${e instanceof PlugError ? e.message : "could not be read."}`);
+      problems.push(`${rental.name}, ${c.type} calendar: ${e instanceof PluginError ? e.message : "could not be read."}`);
     }
   }
   for (const name of rental.missing) problems.push(`${rental.name}: ${name} is not set.`);

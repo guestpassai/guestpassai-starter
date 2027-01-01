@@ -7,8 +7,8 @@
  *   Other        Your own calendar. "Jane, 4 guests" gives a name and a count.
  */
 import type { RentalConfig } from "./schema.ts";
-import type { Booking, Calendar } from "../plugs/types.ts";
-import { PlugError } from "../plugs/types.ts";
+import type { Booking, Calendar } from "../plugins/types.ts";
+import { PluginError } from "../plugins/types.ts";
 import { addDays, DAY, zoned } from "./time.ts";
 
 const BLOCKS: Record<Calendar["type"], RegExp | null> = {
@@ -25,7 +25,7 @@ const unescape = (v: string) => v.replace(/\\([nN,;\\])/g, (_, c: string) => (c.
 
 /** The VEVENTs in a file. Properties of things inside an event, like alarms, are skipped. */
 export function readEvents(text: string): Event[] {
-  if (!/^\uFEFF?\s*BEGIN:VCALENDAR/i.test(text)) throw new PlugError("That link is not a calendar file. Copy the export link (it usually ends in .ics) again.");
+  if (!/^\uFEFF?\s*BEGIN:VCALENDAR/i.test(text)) throw new PluginError("That link is not a calendar file. Copy the export link (it usually ends in .ics) again.");
   const out: Event[] = [];
   let event: Event | null = null;
   let inside = 0;

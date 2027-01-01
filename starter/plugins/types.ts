@@ -1,12 +1,12 @@
 /**
- * The plug interface. A plug connects one outside system to Guest Pass and
+ * The plugin interface. A plugin connects one outside system to Guest Pass and
  * knows nothing about the rest of the app. Two kinds live here:
  *
- *   CalendarPlug  brings stays in   (plugs/ical.ts)
- *   EventPlug     sends events out  (plugs/home-assistant.ts, plugs/webhook.ts)
+ *   CalendarPlugin  brings stays in   (plugins/ical.ts)
+ *   EventPlugin     sends events out  (plugins/home-assistant.ts, plugins/webhook.ts)
  *
- * Sensors need no plug: anything that can send a web request can post a
- * signal to /api/signals/<rental id>. See docs/plugs.md.
+ * Sensors need no plugin: anything that can send a web request can post a
+ * signal to /api/signals/<rental id>. See docs/plugins.md.
  */
 import type { RentalConfig, StayEvent } from "../lib/schema.ts";
 
@@ -24,14 +24,14 @@ export interface Booking {
   channel: "airbnb" | "vrbo" | "booking" | "direct" | "other";
 }
 
-export interface CalendarPlug {
+export interface CalendarPlugin {
   bookings(calendar: Calendar, rental: RentalConfig, now: Date): Promise<Booking[]>;
 }
 
-export interface EventPlug {
-  /** Throws PlugError when the other side did not take it, so it is tried again. */
+export interface EventPlugin {
+  /** Throws PluginError when the other side did not take it, so it is tried again. */
   send(target: SendTarget, event: StayEvent): Promise<void>;
 }
 
 /** An error whose words are safe to show: no links, keys or guest details. */
-export class PlugError extends Error {}
+export class PluginError extends Error {}
