@@ -1,4 +1,4 @@
-/** Sensors post here. docs/plugs.md has the format and a Home Assistant recipe. */
+/** Sensors post here. docs/plugins.md has the format and a Home Assistant recipe. */
 import { answer, json } from "@/lib/api";
 import { findRental } from "@/lib/rentals";
 import { SignalInputSchema } from "@/lib/schema";

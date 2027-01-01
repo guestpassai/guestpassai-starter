@@ -12,7 +12,7 @@ It starts with a demo house, so there are no keys to get first. When you are rea
 
 - **A page for each stay.** A private link with the guest's name, dates, door code, Wi-Fi, checkout list, house rules and how things work. English and Spanish. The code and Wi-Fi password show from 9 AM on arrival day until an hour after checkout.
 - **Three texts, written for you.** Welcome, arrival and checkout. You copy and send them. The starter can't text anyone by itself.
-- **Plugs.** Any iCal calendar in. Stay events out to Home Assistant or a signed webhook. Any sensor that can send a web request.
+- **Plugins.** Any iCal calendar in. Stay events out to Home Assistant or a signed webhook. Any sensor that can send a web request.
 - **A read-only MCP server.** "Who checks in Friday?" "What does the guide say about the hot tub?" It can't message a guest, change a booking or touch a lock, and it never sees a door code, password, phone or email.
 - **Files that help AI build with it.** `AGENTS.md`, `llms.txt` and an Agent Skill.
 
@@ -52,14 +52,14 @@ With no settings it answers from the demo house. Set `GUESTPASS_DIR` instead to 
 ## More
 
 - [Put it online](starter/docs/deploy.md)
-- [Plugs, sensors and webhooks](starter/docs/plugs.md)
+- [Plugins, sensors and webhooks](starter/docs/plugins.md)
 - [Home Assistant recipe](starter/docs/home-assistant.md)
 
 ## In this repo
 
 | Folder | What it is |
 | --- | --- |
-| `starter/` | The app people get: pages, plugs, MCP server, schemas, docs |
+| `starter/` | The app people get: pages, plugins, MCP server, schemas, docs |
 | `create-guestpassai/` | The installer |
 | `guestpassai-mcp/` | The MCP server as its own package, built from `starter/mcp` |
 | `scripts/` | Packaging and the checks that run on every change |

@@ -1,14 +1,14 @@
 /** Stay events, and the tick that sends them. Anything that can call /api/tick every 15 minutes will do. */
-import { homeAssistant } from "../plugs/home-assistant.ts";
-import { PlugError, type EventPlug } from "../plugs/types.ts";
-import { webhook } from "../plugs/webhook.ts";
+import { homeAssistant } from "../plugins/home-assistant.ts";
+import { PluginError, type EventPlugin } from "../plugins/types.ts";
+import { webhook } from "../plugins/webhook.ts";
 import { codeWindow } from "./pass.ts";
 import { loadRentals } from "./rentals.ts";
 import type { RentalConfig, Stay, StayEvent } from "./schema.ts";
 import { staysFor } from "./stays.ts";
 import { store as defaultStore, type Store } from "./store.ts";
 
-const PLUGS: Record<RentalConfig["send"][number]["plug"], EventPlug> = { home_assistant: homeAssistant, webhook };
+const PLUGINS: Record<RentalConfig["send"][number]["plug"], EventPlugin> = { home_assistant: homeAssistant, webhook };
 /** A missed tick is caught up for this long. Older than that, turning the heat on would be wrong. */
 const LOOK_BACK = 6 * 3_600_000;
 
@@ -44,11 +44,11 @@ export async function tick(now = new Date(), store: Store = defaultStore()): Pro
         }
         if (!(await store.claimEvent(key))) continue;
         try {
-          await PLUGS[target.plug].send(target, event);
+          await PLUGINS[target.plug].send(target, event);
           out.sent.push(key);
         } catch (e) {
           await store.releaseEvent(key);
-          out.failed.push(`${key}: ${e instanceof PlugError ? e.message : "could not be sent."}`);
+          out.failed.push(`${key}: ${e instanceof PluginError ? e.message : "could not be sent."}`);
         }
       }
     }

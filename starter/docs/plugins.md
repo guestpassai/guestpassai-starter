@@ -1,6 +1,6 @@
-# Plugs
+# Plugins
 
-A plug connects one outside system. There are three ways in and out.
+A plugin connects one outside system. There are three ways in and out.
 
 ## Calendars in
 
@@ -49,24 +49,26 @@ Use sensors outside and on things, and tell guests about every one. Booking site
 | `stay.started` | Check-in time, whether or not the guest has arrived |
 | `stay.ended` | Checkout time |
 
+The setting is still spelled `plug` in the rental file, so files you already have keep working.
+
 Events go out when something calls `/api/tick` (see [deploy.md](deploy.md)). Webhooks carry the same signature as above when `secret` is set. A failed send is tried again for six hours. An event can very rarely arrive twice, so drop repeats by `id`.
 
 **Nothing is sent while `GUESTPASS_SANDBOX` is on.** The tick answers with `wouldSend` instead. Set it to `off` when that list looks right.
 
 ## Write your own
 
-`plugs/types.ts` has the two interfaces. An event plug is one function:
+`plugins/types.ts` has the two interfaces. An event plugin is one function:
 
 ```ts
 import { post } from "./webhook.ts";
-import type { EventPlug } from "./types.ts";
+import type { EventPlugin } from "./types.ts";
 
-export const chat: EventPlug = {
+export const chat: EventPlugin = {
   send: (target, event) => post(target.url, JSON.stringify({ text: `${event.rental.name}: ${event.type}` })),
 };
 ```
 
-Add its name to `send.plug` in `lib/schema.ts` and to `PLUGS` in `lib/events.ts`, then run `npm run schemas`.
+Add its name to `send.plug` in `lib/schema.ts` and to `PLUGINS` in `lib/events.ts`, then run `npm run schemas`.
 
 ## Read-only API
 

@@ -93,7 +93,7 @@ export const StaysResponse = z.object({ stays: z.array(StaySchema), problems });
 export const GuideResponse = z.object({ guide: GuideSchema });
 export const SignalsResponse = z.object({ signals: z.array(SignalSchema) });
 
-// ---- Stay events, sent out by the Home Assistant and webhook plugs ----
+// ---- Stay events, sent out by the Home Assistant and webhook plugins ----
 
 export const EVENT_TYPES = ["stay.arrival_day", "stay.started", "stay.ended"] as const;
 export const StayEventSchema = z.object({

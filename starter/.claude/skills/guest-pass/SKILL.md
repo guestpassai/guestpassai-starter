@@ -29,7 +29,7 @@ Add the same section ids under `es.guide` for Spanish, and tell the owner to hav
 
 ## Connect the house
 
-Home Assistant: `docs/home-assistant.md`. Anything else: `docs/plugs.md`. Leave the sandbox on, call `/api/tick` once, and show the owner what it would send before they turn it off.
+Home Assistant: `docs/home-assistant.md`. Anything else: `docs/plugins.md`. Leave the sandbox on, call `/api/tick` once, and show the owner what it would send before they turn it off.
 
 ## Answer questions about stays
 
