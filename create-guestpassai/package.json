@@ -1,0 +1,15 @@
+{
+  "name": "create-guestpassai",
+  "version": "0.1.0",
+  "description": "Set up a guest page for your short-term rental, with a demo house and a read-only MCP server.",
+  "license": "MIT",
+  "author": "Farmen Capital, LLC <support@homefield.tv>",
+  "homepage": "https://guestpassai.com",
+  "repository": { "type": "git", "url": "git+https://github.com/guestpassai/guestpassai-starter.git", "directory": "create-guestpassai" },
+  "keywords": ["airbnb", "vrbo", "short-term-rental", "guest", "home-assistant", "mcp", "nextjs"],
+  "type": "module",
+  "bin": { "create-guestpassai": "index.js" },
+  "files": ["index.js", "template"],
+  "engines": { "node": ">=22.18" },
+  "scripts": { "prepack": "node ../scripts/copy-template.js" }
+}

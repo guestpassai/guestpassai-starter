@@ -1,0 +1,18 @@
+name: boardui-pro-guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: No paid BoardUI Pro code in an MIT repo
+        run: |
+          if grep -rIil --exclude-dir=.git --exclude-dir=.github --exclude="*.md" -E "boardui[ -]?pro|@boardui/pro|boardui\.com/pro" . ; then
+            echo "BoardUI Pro is paid code and can't be shared under MIT. Remove it."; exit 1
+          fi
+          echo "clean"

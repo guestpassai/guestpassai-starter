@@ -1,0 +1,44 @@
+{
+  "$schema": "../schemas/rental-file.schema.json",
+  "name": "",
+  "timezone": "",
+  "checkIn": "16:00",
+  "checkOut": "10:00",
+  "maxGuests": 4,
+  "host": {},
+  "wifi": { "name": "Guest Wi-Fi", "password": "env:RENTAL_KEY_WIFI_PASSWORD" },
+  "doorCode": "env:RENTAL_KEY_DOOR_CODE",
+  "calendars": [{ "type": "airbnb", "url": "env:RENTAL_KEY_CALENDAR" }],
+  "rules": [
+    "No smoking or vaping inside.",
+    "Quiet hours are 10 PM to 8 AM.",
+    "Only the guests on the booking stay overnight.",
+    "No parties or events."
+  ],
+  "checkoutSteps": [
+    "Start the dishwasher.",
+    "Put trash in the outside bins.",
+    "Turn off the lights and heat.",
+    "Lock the door behind you."
+  ],
+  "guide": [
+    { "id": "parking", "title": "Parking", "body": "Say where to park and how many cars fit." },
+    { "id": "heat", "title": "Heat and air", "body": "Say where the thermostat is and how to change it." },
+    { "id": "trash", "title": "Trash and recycling", "body": "Say where the bins are and which day they go out." },
+    { "id": "emergency", "title": "Emergencies", "body": "Call 911. (Say where the fire extinguisher, first aid kit and water shutoff are.)" }
+  ],
+  "es": {
+    "rules": [
+      "No fumar ni vapear adentro.",
+      "Horas de silencio de 10 PM a 8 AM.",
+      "Solo los huéspedes de la reserva pasan la noche.",
+      "No se permiten fiestas ni eventos."
+    ],
+    "checkoutSteps": [
+      "Enciende el lavavajillas.",
+      "Saca la basura a los botes de afuera.",
+      "Apaga las luces y la calefacción.",
+      "Cierra la puerta con llave al salir."
+    ]
+  }
+}

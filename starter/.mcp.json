@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "guestpass": { "command": "node", "args": ["mcp/server.ts"] }
+  }
+}

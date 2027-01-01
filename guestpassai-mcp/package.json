@@ -1,0 +1,20 @@
+{
+  "name": "guestpassai-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.guestpassai/guestpass",
+  "description": "Read-only MCP server for short-term rental hosts: who checks in when, the house guide, and what the sensors last said.",
+  "license": "MIT",
+  "author": "Farmen Capital, LLC <support@homefield.tv>",
+  "homepage": "https://guestpassai.com",
+  "repository": { "type": "git", "url": "git+https://github.com/guestpassai/guestpassai-starter.git", "directory": "guestpassai-mcp" },
+  "keywords": ["mcp", "model-context-protocol", "airbnb", "vrbo", "short-term-rental"],
+  "type": "module",
+  "bin": { "guestpassai-mcp": "dist/server.js" },
+  "files": ["dist", "rentals"],
+  "engines": { "node": ">=22.18" },
+  "scripts": { "prepack": "node ../scripts/build-mcp.js" },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

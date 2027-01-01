@@ -1,0 +1,67 @@
+{
+  "title": "signal-input",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The sensor's own event id. A repeat is ignored."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "person",
+        "vehicle",
+        "doorbell",
+        "package",
+        "animal",
+        "motion",
+        "door_opened",
+        "door_closed",
+        "lock_code_used",
+        "noise",
+        "smoke",
+        "air_quality",
+        "water_leak",
+        "freeze",
+        "temperature",
+        "thermostat_changed",
+        "tamper",
+        "device_offline",
+        "device_online"
+      ]
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+      "description": "When it happened at the house"
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "A name you will recognize, like Front door"
+    },
+    "value": {
+      "description": "A reading: decibels, degrees F, PM2.5",
+      "type": "number"
+    },
+    "detail": {
+      "description": "Anything else. Kept, but never returned by the API or the MCP server.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "at",
+    "device"
+  ]
+}

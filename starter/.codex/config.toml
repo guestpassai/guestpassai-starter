@@ -1,0 +1,3 @@
+[mcp_servers.guestpass]
+command = "node"
+args = ["mcp/server.ts"]

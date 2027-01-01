@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/rental-file.schema.json",
+  "name": "Harbor Loft",
+  "timezone": "America/New_York",
+  "checkIn": "15:00",
+  "checkOut": "11:00",
+  "maxGuests": 3,
+  "host": { "name": "Robin" },
+  "wifi": { "name": "Harbor-Guest", "password": "lighthouse-77" },
+  "doorCode": "4826",
+  "calendars": [{ "type": "other", "url": "demo" }],
+  "rules": ["No smoking anywhere in the building.", "Shoes off inside, please.", "Max 3 guests."],
+  "checkoutSteps": ["Leave used towels in the tub.", "Take the trash to the chute by the elevator.", "Pull the door until it clicks."],
+  "guide": [
+    { "id": "elevator", "title": "Elevator", "body": "Hold the fob to the reader, then press 4." },
+    { "id": "parking", "title": "Parking", "body": "The garage on Water Street has day rates. Street parking is two hours." }
+  ]
+}

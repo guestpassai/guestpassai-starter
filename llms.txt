@@ -1,0 +1,20 @@
+# Guest Pass AI starter
+
+> A free, MIT-licensed guest page for short-term rentals, with a demo house that needs no keys and a read-only MCP server. Next.js, TypeScript, plain CSS. Supabase is optional.
+
+Install with `npx create-guestpassai`. Rentals are JSON files in `rentals/`. Stays come from iCal links. Nothing in the starter can text a guest, make a door code or control a device.
+
+## Docs
+
+- [README](README.md): what it is and how to start
+- [AGENTS.md](starter/AGENTS.md): how the code is laid out and the rules to keep
+- [Plugs](starter/docs/plugs.md): calendars in, stay events out, sensor signals in, signatures
+- [Home Assistant](starter/docs/home-assistant.md): copy-paste recipe
+- [Deploy](starter/docs/deploy.md): Vercel, Supabase, the 15-minute tick
+
+## Schemas
+
+- [Rental file](starter/schemas/rental-file.schema.json)
+- [Sensor signal](starter/schemas/signal-input.schema.json)
+- [Stay event](starter/schemas/stay-event.schema.json)
+- [Read-only API: stays](starter/schemas/api-stays.schema.json)

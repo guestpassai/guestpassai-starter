@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.guestpassai/guestpass",
+  "title": "Guest Pass AI, by Home Field",
+  "description": "Read-only. Ask who checks in when, what the house guide says and what the sensors last said.",
+  "websiteUrl": "https://guestpassai.com",
+  "repository": {
+    "url": "https://github.com/guestpassai/guestpassai-starter",
+    "source": "github",
+    "subfolder": "guestpassai-mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "guestpassai-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GUESTPASS_DIR",
+          "description": "A Guest Pass folder on this computer. Leave everything empty to use the demo house.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "GUESTPASS_URL",
+          "description": "The address of a Guest Pass you have put online, starting with https://",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "GUESTPASS_TOKEN",
+          "description": "The GUESTPASS_API_TOKEN from that server",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/rental-file.schema.json",
+  "name": "Lakeside Cabin",
+  "timezone": "America/Los_Angeles",
+  "checkIn": "16:00",
+  "checkOut": "10:00",
+  "maxGuests": 6,
+  "host": { "name": "Robin", "phone": "+15035550142" },
+  "wifi": { "name": "Lakeside-Guest", "password": "pinecone-482" },
+  "doorCode": "2100",
+  "calendars": [{ "type": "other", "url": "demo" }],
+  "rules": ["No smoking inside or on the deck.", "Quiet hours 10 PM to 8 AM.", "Max 6 guests."],
+  "checkoutSteps": ["Start the dishwasher.", "Trash in the bins by the garage.", "Lock the front door behind you."],
+  "guide": [
+    { "id": "hot-tub", "title": "Hot tub", "body": "The hot tub stays at 102 degrees. Press Jets once for low and twice for high.\nRinse off first, and keep glass away from the tub.\nPut the cover back on and clip it when you are done." },
+    { "id": "thermostat", "title": "Thermostat", "body": "The thermostat is in the hall. Tap it, then turn the ring.\nPlease keep it between 62 and 74." },
+    { "id": "parking", "title": "Parking", "body": "Two cars fit in the driveway. Please don't park on the road: the snow plow needs it." },
+    { "id": "trash", "title": "Trash and recycling", "body": "Bins are by the garage. Keep the lids latched, because raccoons visit." },
+    { "id": "fireplace", "title": "Fireplace", "body": "Open the flue with the lever on the left before you light it. Firewood is on the back porch." }
+  ],
+  "es": {
+    "rules": ["No fumar adentro ni en la terraza.", "Horas de silencio de 10 PM a 8 AM.", "Máximo 6 huéspedes."],
+    "checkoutSteps": ["Enciende el lavavajillas.", "La basura va en los botes junto al garaje.", "Cierra la puerta principal con llave."],
+    "guide": [
+      { "id": "hot-tub", "title": "Jacuzzi", "body": "El jacuzzi está siempre a 102 grados. Presiona Jets una vez para bajo y dos para alto.\nEnjuágate antes de entrar y no lleves vidrio.\nAl terminar, pon la tapa y abróchala." },
+      { "id": "thermostat", "title": "Termostato", "body": "El termostato está en el pasillo. Tócalo y gira el aro.\nMantenlo entre 62 y 74, por favor." }
+    ]
+  }
+}

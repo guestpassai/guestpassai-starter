@@ -1,0 +1,275 @@
+{
+  "title": "rental-file",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "checkIn": {
+      "default": "16:00",
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "checkOut": {
+      "default": "10:00",
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "maxGuests": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "photo": {
+      "type": "string",
+      "pattern": "^\\/[\\w./-]+$"
+    },
+    "host": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shown to guests as a Text the host button. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+        }
+      },
+      "additionalProperties": false
+    },
+    "wifi": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The Wi-Fi password. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+        }
+      },
+      "required": [
+        "name",
+        "password"
+      ],
+      "additionalProperties": false
+    },
+    "doorCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One standing door code. Guests see it from 9 AM on arrival day until an hour after checkout. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+    },
+    "calendars": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "airbnb",
+              "vrbo",
+              "booking",
+              "other"
+            ],
+            "description": "Which site the link is from. Use other for Google, Outlook, iCloud and anything else."
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The calendar export link. \"demo\" gives made-up stays. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+          },
+          "match": {
+            "description": "For one calendar that holds several rentals: only read events that mention this.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "checkoutSteps": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "guide": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body"
+        ]
+      }
+    },
+    "es": {
+      "description": "The same words in Spanish. Anything left out shows in English.",
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "checkoutSteps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "guide": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "body"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "Your own wording for the three guest texts",
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "before",
+              "arrival",
+              "checkout"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "es": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "before",
+              "arrival",
+              "checkout"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "send": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plug": {
+            "type": "string",
+            "enum": [
+              "home_assistant",
+              "webhook"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Where stay events go. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+          },
+          "secret": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Signs the webhook. Write \"env:NAME\" to read it from .env.local and keep it out of git."
+          }
+        },
+        "required": [
+          "plug",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "name",
+    "timezone"
+  ],
+  "additionalProperties": false
+}
