@@ -1,0 +1,23 @@
+# Lists guestpassai-mcp in the official MCP registry. Publish the npm package first: the registry checks it.
+# Signs in with GitHub's own identity for this repo, so there is no token to keep.
+name: mcp-registry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [guestpassai-mcp/server.json, .github/workflows/mcp-registry.yml]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Get the registry's publisher
+        run: GOBIN="$RUNNER_TEMP" go install github.com/modelcontextprotocol/registry/cmd/publisher@v1.8.68
+      - name: Publish the listing
+        working-directory: guestpassai-mcp
+        run: |
+          "$RUNNER_TEMP/publisher" login github-oidc
+          "$RUNNER_TEMP/publisher" publish
